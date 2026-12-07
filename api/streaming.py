@@ -15528,9 +15528,10 @@ def _run_agent_streaming(
         # honours the pin from `api.profiles._pin_process_profile_home()`.
         try:
             from api.agent_compat import agent_attr
+            from api.mcp_runtime import MCP_FUNCTION_HOMES
             _core = agent_attr("tools.mcp_tool", "_core", "tools.mcp_tool")
             if not getattr(_core, "_servers", None):
-                discover_mcp_tools = agent_attr("tools.mcp_tool", "discover_mcp_tools", "tools.mcp_tool_discovery")
+                discover_mcp_tools = agent_attr("tools.mcp_tool", "discover_mcp_tools", MCP_FUNCTION_HOMES)
                 discover_mcp_tools()
         except Exception:
             pass  # MCP not available or not configured — non-fatal
